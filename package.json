@@ -1,0 +1,24 @@
+{
+  "name": "employee-time-management",
+  "version": "1.0.0",
+  "description": "Employee attendance and time tracking application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "check": "node --check server.js && node --check public/app.js"
+  },
+  "keywords": ["employee", "attendance", "time-tracking", "nodejs", "mongodb"],
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^7.8.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}

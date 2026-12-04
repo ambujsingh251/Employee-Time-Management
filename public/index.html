@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple employee attendance and time tracking dashboard.">
+  <title>TimeTrack Pro | Employee Time Management</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="auth-shell" id="authView">
+    <section class="intro-panel">
+      <div class="brand"><span class="brand-mark">T</span> TimeTrack Pro</div>
+      <div class="intro-copy">
+        <p class="eyebrow">EMPLOYEE TIME MANAGEMENT</p>
+        <h1>Make every work hour <span>count.</span></h1>
+        <p>Keep your attendance organised, track your working hours and review your recent activity from one place.</p>
+      </div>
+      <p class="intro-foot">Simple time tracking for focused teams.</p>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="mobile-brand brand"><span class="brand-mark">T</span> TimeTrack Pro</div>
+        <div class="tabs">
+          <button class="tab active" id="loginTab" type="button">Log in</button>
+          <button class="tab" id="registerTab" type="button">Create account</button>
+        </div>
+        <div id="formMessage" class="message" role="status"></div>
+        <form id="loginForm">
+          <h2>Welcome back</h2>
+          <p class="muted">Log in to continue to your dashboard.</p>
+          <label>Email address<input type="email" id="loginEmail" autocomplete="email" required placeholder="you@company.com"></label>
+          <label>Password<input type="password" id="loginPassword" autocomplete="current-password" required placeholder="Enter your password"></label>
+          <button class="button primary full" type="submit">Log in</button>
+        </form>
+        <form id="registerForm" hidden>
+          <h2>Create your account</h2>
+          <p class="muted">Use your work details to get started.</p>
+          <label>Full name<input type="text" id="registerName" required maxlength="60" placeholder="Your name"></label>
+          <label>Email address<input type="email" id="registerEmail" autocomplete="email" required placeholder="you@company.com"></label>
+          <label>Department<input type="text" id="registerDepartment" maxlength="50" placeholder="e.g. Engineering"></label>
+          <label>Password<input type="password" id="registerPassword" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters"></label>
+          <button class="button primary full" type="submit">Create account</button>
+        </form>
+        <p class="auth-note">Your password is securely hashed before it is stored.</p>
+      </div>
+    </section>
+  </main>
+
+  <main class="dashboard" id="dashboardView" hidden>
+    <header class="topbar">
+      <a class="brand" href="/"><span class="brand-mark">T</span> TimeTrack Pro</a>
+      <div class="topbar-right"><span class="user-chip" id="userName"></span><button class="button outline small" id="logoutButton" type="button">Log out</button></div>
+    </header>
+
+    <section class="page-heading">
+      <div><p class="eyebrow">YOUR WORKSPACE</p><h1>Good day, <span id="headingName">there</span></h1><p class="muted">Here is your attendance overview.</p></div>
+      <div class="date-label" id="todayDate"></div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><span class="stat-label">Today's work</span><strong id="todayHours">0h 0m</strong><span class="stat-foot">Completed working time</span></article>
+      <article class="stat-card"><span class="stat-label">This week</span><strong id="weekHours">0h 0m</strong><span class="stat-foot">Total tracked hours</span></article>
+      <article class="stat-card"><span class="stat-label">Current status</span><strong class="status-value" id="statusValue">Not clocked in</strong><span class="stat-foot" id="statusDetail">Start when you are ready</span></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel tracker-panel">
+        <div class="panel-heading"><div><p class="eyebrow">TIME TRACKER</p><h2>Your work session</h2></div><span class="live-dot" id="liveDot"></span></div>
+        <div class="timer" id="timerValue">00:00:00</div>
+        <p class="muted center" id="timerCaption">You are currently off the clock.</p>
+        <div class="tracker-actions"><button class="button primary" id="clockInButton" type="button">Clock in</button><button class="button dark" id="clockOutButton" type="button" disabled>Clock out</button></div>
+        <p class="tracker-help">Clock in when you begin work and clock out when your workday ends.</p>
+      </article>
+
+      <article class="panel details-panel">
+        <div class="panel-heading"><div><p class="eyebrow">ACCOUNT</p><h2>Profile details</h2></div></div>
+        <div class="detail-row"><span>Name</span><strong id="profileName">—</strong></div>
+        <div class="detail-row"><span>Email</span><strong id="profileEmail">—</strong></div>
+        <div class="detail-row"><span>Department</span><strong id="profileDepartment">—</strong></div>
+        <div class="detail-row"><span>Account type</span><strong id="profileRole">Employee</strong></div>
+        <button class="button outline full" id="exportButton" type="button">Export my records (CSV)</button>
+      </article>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="panel-heading history-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Attendance history</h2></div><span class="muted" id="recordCount">0 records</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Clock in</th><th>Clock out</th><th>Duration</th><th>Status</th></tr></thead><tbody id="entriesTable"><tr><td colspan="5" class="empty-cell">No attendance records yet.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="panel admin-panel" id="adminPanel" hidden>
+      <div class="panel-heading"><div><p class="eyebrow">ADMINISTRATION</p><h2>Employee directory</h2></div></div>
+      <form id="employeeForm" class="employee-form">
+        <input id="employeeName" required placeholder="Employee name" aria-label="Employee name">
+        <input id="employeeEmail" required type="email" placeholder="Employee email" aria-label="Employee email">
+        <input id="employeeDepartment" placeholder="Department" aria-label="Department">
+        <input id="employeePassword" required minlength="8" type="password" placeholder="Temporary password" aria-label="Temporary password">
+        <button class="button primary" type="submit">Add employee</button>
+      </form>
+      <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Action</th></tr></thead><tbody id="employeesTable"><tr><td colspan="4" class="empty-cell">No employees found.</td></tr></tbody></table></div>
+    </section>
+    <footer class="footer">TimeTrack Pro · Employee Time Management</footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
